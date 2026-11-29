@@ -1,3 +1,12 @@
+- `bfs` : BFS
+  - *Defines*: `bfs`
+  - *Documentation*: グラフの始点から各頂点への最短距離を求める。
+- `rle` : RLE
+  - *Defines*: `rle`
+  - *Documentation*: 同一の重なりごとに数をまとめる
+- `grid_bfs` : Grid BFS
+  - *Defines*: `grid_bfs`
+  - *Documentation*: グリッド上の4方向移動による最短距離を求める。#は通行不可。
 ## python
 - **util**
     - `util_collections`

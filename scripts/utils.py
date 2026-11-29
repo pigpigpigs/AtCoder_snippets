@@ -22,7 +22,7 @@ def getSnippetsFiles():
 				fileInfos = {
 					'filepath': os.path.join(dirpath, fName),
 					'name': os.path.splitext(fName)[0],
-					'dirpath': os.path.join(*(dirpath.split(os.path.sep)[1:])),
+					'dirpath': os.path.join(*(dirpath.split(os.path.sep)[1:])) if len(dirpath.split(os.path.sep)[1:]) > 0 else "",
 					'category': list(dirpath.split(os.path.sep)[1:]),
 					'lang': os.path.splitext(fName)[1][1:]
 				}

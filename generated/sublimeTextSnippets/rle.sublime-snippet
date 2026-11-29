@@ -1,0 +1,17 @@
+<snippet>
+	<content><![CDATA[
+
+//配列cのrle
+vector<pair<int,int>> rle;
+//初期値
+rle.emplace_back(c[0],0);
+rep(i,n) {
+    if (rle.back().first != c[i]) rle.emplace_back(c[i],0);
+    rle.back().second++;
+}
+]]></content>
+	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
+	<tabTrigger>rle</tabTrigger>
+	<!-- Optional: Set a scope to limit where the snippet will trigger -->
+	<scope>source.c++</scope> 
+</snippet>
