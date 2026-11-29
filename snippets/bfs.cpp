@@ -3,8 +3,7 @@
 //@defines bfs
 //@
 
-vector<int> bfs(const vector<vector<int>> &graph, int s)
-{
+vector<int> bfs(const vector<vector<int>> &graph, int s) {
   const int INF = 1 << 30;
 
   int n = graph.size();
