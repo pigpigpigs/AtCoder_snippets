@@ -1,53 +1,32 @@
 <snippet>
 	<content><![CDATA[
 
-vector<vector<int>> grid_bfs(
-    const vector<vector<char>> &field,
-    pair<int, int> s)
-{
-  const int INF = 1 << 30;
+//高さh,幅w,グリッドの配列sとした場合のbfs
+//スニペットコードは座標{0,0}から始まるbfs
+const int INF = 1e9;
+vector<vector<int>> dist(h, vector<int>(w, INF));
+queue<pair<int,int>> q;
+//スタートの座標を挿入
+q.emplace(0,0);
+//スタートの座標の初期値
+dist[0][0] = 0;
+const int di[] = {0,-1,0,1};
+const int dj[] = {-1,0,1,0};
 
-  if (field.empty())
-    return {};
 
-  int h = field.size();
-  int w = field[0].size();
-
-  const int dx[4] = {1, 0, -1, 0};
-  const int dy[4] = {0, 1, 0, -1};
-
-  vector<vector<int>> dist(h, vector<int>(w, INF));
-  queue<pair<int, int>> que;
-
-  dist[s.first][s.second] = 0;
-  que.push(s);
-
-  while (!que.empty())
-  {
-    auto [x, y] = que.front();
-    que.pop();
-
-    for (int dir = 0; dir < 4; dir++)
-    {
-      int nx = x + dx[dir];
-      int ny = y + dy[dir];
-
-      if (nx < 0 || nx >= h || ny < 0 || ny >= w)
-      {
-        continue;
-      }
-
-      if (field[nx][ny] == '#')
-        continue;
-      if (dist[nx][ny] != INF)
-        continue;
-
-      dist[nx][ny] = dist[x][y] + 1;
-      que.push({nx, ny});
+while (q.size()) {
+    auto [i,j] = q.front();
+    q.pop();
+    int now_dist = dist[i][j];
+    rep(v,4) {
+        int ni = i+di[v];
+        int nj = j+dj[v];
+        if (ni < 0 || ni >= h || nj < 0 || nj >= w) continue;
+        if(dist[ni][nj] != INF) continue;
+        if(s[ni][nj] == '#') continue;
+        q.emplace(ni,nj);
+        dist[ni][nj] = now_dist+1;
     }
-  }
-
-  return dist;
 }
 ]]></content>
 	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
