@@ -1,6 +1,9 @@
 - `bfs` : BFS
   - *Defines*: `bfs`
   - *Documentation*: グラフの始点から各頂点への最短距離を求める。
+- `01bfs` : 01BFS
+  - *Defines*: `01bfs`
+  - *Documentation*: グリッド上の4方向移動による最短距離を求める。#はコストを払う。.はコストなしで移動できる
 - `rle` : RLE
   - *Defines*: `rle`
   - *Documentation*: 同一の重なりごとに数をまとめる
